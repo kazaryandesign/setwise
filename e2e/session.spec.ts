@@ -36,6 +36,24 @@ test('a full Push session: log, rest, failure sets, resume, summary, history, pr
   await page.getByRole('button', { name: '+30s' }).click();
   await expect(page.getByText('of 3:00 rest')).toBeVisible();
 
+  // Change rest time: sheet with presets, applies to this rest only unless saved
+  await page.getByRole('button', { name: 'Change', exact: true }).click();
+  const sheet = page.getByRole('dialog', { name: 'Rest time' });
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole('radio', { name: '1:30' }).click();
+  await sheet.getByRole('button', { name: '15 seconds more' }).click();
+  await expect(sheet.getByRole('button', { name: /Apply 1:45 · this rest/ })).toBeVisible();
+  await sheet.getByRole('switch', { name: 'Save as default for Bench press' }).click();
+  await sheet.getByRole('button', { name: /Apply 1:45 · saved/ }).click();
+  await expect(sheet).toBeHidden();
+  await expect(page.getByText('of 1:45 rest')).toBeVisible();
+  // Tapping the clock opens it too; Escape closes without changes
+  await page.getByRole('button', { name: /Change rest time/ }).click();
+  await expect(sheet.getByText('Now 1:45 · also in Settings')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(page.getByText('of 1:45 rest')).toBeVisible();
+
   // Edit takes the set back with its values
   await page.getByRole('button', { name: /Set 1 logged/ }).click();
   await expect(page.getByText('Set 1 of 4 · target 8 reps')).toBeVisible();

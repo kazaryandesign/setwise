@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { DayId } from './program';
 import { useData } from './hooks';
-import { addRest, endRest, endSession, logSet, startSession, undoLastSet, updatePlan } from './actions';
+import { addRest, endRest, setRestLength, endSession, logSet, startSession, undoLastSet, updatePlan } from './actions';
 import { unlockAudio } from './timer/alerts';
 import { useWakeLock } from './timer/wakeLock';
 import { Today } from './screens/Today';
@@ -102,6 +102,7 @@ export default function App() {
         return (
           <Rest data={data} session={active}
             onAdd30={() => addRest(active, 30)}
+            onSetRest={(sec) => setRestLength(active, sec)}
             onSkip={() => endRest(active)}
             onEdit={() => undoLastSet(active)}
             onMenu={() => go({ name: 'session-plan', id: active.id! })} />

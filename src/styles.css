@@ -155,3 +155,11 @@ a { color: var(--accent-text, #2F6FDB); text-decoration: none; }
 .sheet-backdrop { position: fixed; inset: 0; background: rgba(17,17,17,0.32); z-index: 20; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; max-width: 480px; margin: 0 auto; background: var(--card); border-radius: 26px 26px 0 0; padding: 12px 20px calc(env(safe-area-inset-bottom) + 20px); box-shadow: 0 -10px 30px rgba(0,0,0,0.12); }
 .grabber { width: 40px; height: 5px; border-radius: 3px; background: var(--tick); margin: 0 auto 14px; }
+
+/* Rest time sheet */
+.switch { width: 56px; height: 32px; flex: 0 0 auto; border-radius: 16px; border: 0; padding: 3px; cursor: pointer; background: var(--tick); display: flex; justify-content: flex-start; }
+.switch[aria-checked="true"] { background: var(--up); justify-content: flex-end; }
+.switch > span { width: 26px; height: 26px; border-radius: 13px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.clock-btn { border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit; color: var(--text); }
+.link-btn { height: 32px; padding: 0 4px; border: 0; background: transparent; font: inherit; font-weight: 600; color: var(--accent-text); cursor: pointer; }
+.ghost-btn { display: block; margin: 6px auto 0; height: 44px; padding: 0 12px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 500; color: var(--text2); cursor: pointer; }

@@ -38,6 +38,17 @@ export async function addRest(session: Session, sec: number): Promise<void> {
   await db.sessions.update(session.id!, { restEndAt: base + sec * 1000, restTotal: (session.restTotal ?? 0) + sec });
 }
 
+/**
+ * "Change" on the rest screen: set a new rest length for this rest, keeping the time
+ * already rested (2:30 with 0:42 gone, changed to 2:00 → 1:18 left).
+ */
+export async function setRestLength(session: Session, total: number): Promise<void> {
+  const now = Date.now();
+  const left = session.restEndAt ? Math.max(0, (session.restEndAt - now) / 1000) : 0;
+  const rested = Math.max(0, (session.restTotal ?? 0) - left);
+  await db.sessions.update(session.id!, { restEndAt: now + Math.max(0, total - rested) * 1000, restTotal: total });
+}
+
 export async function endRest(session: Session): Promise<void> {
   await db.sessions.update(session.id!, { phase: 'set', restEndAt: undefined, restTotal: undefined });
 }
